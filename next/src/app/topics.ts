@@ -44,6 +44,12 @@ export const topics = {
     summary:
       "Server Actions でサーバーのデータを書き換え、画面とキャッシュを最新にする。refresh、updateTag、revalidateTag の使い分けを確かめる。",
   },
+  serverEntry: {
+    href: "/topics/server-entry",
+    title: "サーバーの入り口",
+    summary:
+      "画面以外でサーバーがリクエストを受け取る仕組み。Route Handlers、proxy、cookies と headers、応答後に動く after を試す。",
+  },
 } satisfies Record<string, Topic>;
 
 export const topicList: Topic[] = Object.values(topics);

@@ -21,3 +21,4 @@ export function createListStore(initial: string[]) {
 
 export const notesStore = createListStore(["最初のメモ"]);
 export const todosStore = createListStore(["牛乳を買う"]);
+export const logStore = createListStore([]);
