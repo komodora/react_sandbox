@@ -1,23 +1,12 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
-
-import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
-import { fetchPage } from "./fakeServer";
-import sourceCode from "./InfiniteQuerySection.tsx?raw";
+import { InfiniteItems } from "./InfiniteItems";
+import sourceCode from "./InfiniteItems.tsx?raw";
 import { RequestLog } from "./RequestLog";
 
 export function InfiniteQuerySection() {
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isPending } = useInfiniteQuery({
-    queryKey: ["items"],
-    queryFn: ({ pageParam }) => fetchPage(pageParam),
-    initialPageParam: 0,
-    // null を返すと、次のページはないと判断される
-    getNextPageParam: (lastPage) => lastPage.nextCursor,
-  });
-
   return (
     <TopicSection
-      source={{ fileName: "InfiniteQuerySection.tsx", code: sourceCode }}
+      source={{ fileName: "InfiniteItems.tsx", code: sourceCode }}
       title="useInfiniteQuery：ページを継ぎ足して読む"
       description={
         <>
@@ -33,24 +22,7 @@ export function InfiniteQuerySection() {
         </>
       }
     >
-      {isPending ? (
-        <p className="text-sm text-gray-500">読み込み中…</p>
-      ) : (
-        <ul className="grid grid-cols-5 gap-1 text-sm">
-          {data?.pages.flatMap((page) =>
-            page.items.map((item) => (
-              <li key={item} className="rounded bg-white px-2 py-1">
-                {item}
-              </li>
-            )),
-          )}
-        </ul>
-      )}
-      {hasNextPage && (
-        <Button className="mt-3" disabled={isFetchingNextPage} onClick={() => fetchNextPage()}>
-          {isFetchingNextPage ? "読み込み中…" : "もっと読む"}
-        </Button>
-      )}
+      <InfiniteItems />
       <RequestLog />
     </TopicSection>
   );

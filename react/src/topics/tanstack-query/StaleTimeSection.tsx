@@ -1,25 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
-import { fetchTodos } from "./fakeServer";
 import { RequestLog } from "./RequestLog";
-import sourceCode from "./StaleTimeSection.tsx?raw";
-
-function TodoCount({ label, staleTime }: { label: string; staleTime: number }) {
-  const { data, isFetching } = useQuery({
-    queryKey: ["todos"],
-    queryFn: fetchTodos,
-    staleTime,
-  });
-  return (
-    <p className="text-sm">
-      {label}: {data ? `${data.length} 件` : "読み込み中…"}
-      {isFetching && data && "（取得し直し中）"}
-    </p>
-  );
-}
+import { TodoCount } from "./TodoCount";
+import sourceCode from "./TodoCount.tsx?raw";
 
 export function StaleTimeSection() {
   const [shown, setShown] = useState(false);
@@ -28,7 +13,7 @@ export function StaleTimeSection() {
 
   return (
     <TopicSection
-      source={{ fileName: "StaleTimeSection.tsx", code: sourceCode }}
+      source={{ fileName: "TodoCount.tsx", code: sourceCode }}
       title="重複の排除と staleTime"
       description={
         <>
