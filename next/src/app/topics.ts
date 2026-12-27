@@ -38,6 +38,12 @@ export const topics = {
     summary:
       'Cache Components では、データの取得は既定で毎回行われる。"use cache" と cacheLife で何をどれだけ使い回すかを決め、静的シェルとの関係を確かめる。',
   },
+  mutations: {
+    href: "/topics/mutations",
+    title: "更新と再検証",
+    summary:
+      "Server Actions でサーバーのデータを書き換え、画面とキャッシュを最新にする。refresh、updateTag、revalidateTag の使い分けを確かめる。",
+  },
 } satisfies Record<string, Topic>;
 
 export const topicList: Topic[] = Object.values(topics);
