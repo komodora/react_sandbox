@@ -1,28 +1,11 @@
-import { useState } from "react";
-
-import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
-import sourceCode from "./UseStateSection.tsx?raw";
+import { SnapshotCounter } from "./SnapshotCounter";
+import sourceCode from "./SnapshotCounter.tsx?raw";
 
 export function UseStateSection() {
-  const [count, setCount] = useState(0);
-
-  const addThreeWithValue = () => {
-    // 3 回とも同じ描画の count を見ているので、0 + 1 を 3 回セットするだけになる
-    setCount(count + 1);
-    setCount(count + 1);
-    setCount(count + 1);
-  };
-
-  const addThreeWithUpdater = () => {
-    setCount((prev) => prev + 1);
-    setCount((prev) => prev + 1);
-    setCount((prev) => prev + 1);
-  };
-
   return (
     <TopicSection
-      source={{ fileName: "UseStateSection.tsx", code: sourceCode }}
+      source={{ fileName: "SnapshotCounter.tsx", code: sourceCode }}
       title="useState：値を渡すか、更新関数を渡すか"
       description={
         <>
@@ -37,16 +20,7 @@ export function UseStateSection() {
         </>
       }
     >
-      <p className="text-lg">
-        count: <span className="font-mono font-bold">{count}</span>
-      </p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Button onClick={addThreeWithValue}>setCount(count + 1) × 3</Button>
-        <Button onClick={addThreeWithUpdater}>setCount(prev =&gt; prev + 1) × 3</Button>
-        <Button variant="secondary" onClick={() => setCount(0)}>
-          リセット
-        </Button>
-      </div>
+      <SnapshotCounter />
     </TopicSection>
   );
 }

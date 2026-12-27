@@ -1,18 +1,11 @@
-import { useRef, useState } from "react";
-
-import { Button } from "../../components/Button";
-import { RenderCount } from "../../components/RenderCount";
 import { TopicSection } from "../../components/TopicSection";
-import sourceCode from "./UseRefSection.tsx?raw";
+import { RefVsState } from "./RefVsState";
+import sourceCode from "./RefVsState.tsx?raw";
 
 export function UseRefSection() {
-  const [stateCount, setStateCount] = useState(0);
-  const refCount = useRef(0);
-  const inputRef = useRef<HTMLInputElement>(null);
-
   return (
     <TopicSection
-      source={{ fileName: "UseRefSection.tsx", code: sourceCode }}
+      source={{ fileName: "RefVsState.tsx", code: sourceCode }}
       title="useRef：描画に使わない値と、DOM への参照"
       description={
         <>
@@ -28,37 +21,7 @@ export function UseRefSection() {
         </>
       }
     >
-      <div className="flex items-center gap-3">
-        <span>
-          state: <span className="font-mono font-bold">{stateCount}</span>
-        </span>
-        <span>
-          ref:{" "}
-          {/* 普段は描画中に ref を読まない。ここでは ref が描画と連動しないことを見せるため、あえて読む */}
-          <span className="font-mono font-bold">{refCount.current}</span>
-        </span>
-        <RenderCount />
-      </div>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Button onClick={() => setStateCount(stateCount + 1)}>state を +1</Button>
-        <Button
-          onClick={() => {
-            refCount.current += 1;
-          }}
-        >
-          ref を +1
-        </Button>
-      </div>
-      <div className="mt-4 flex items-center gap-2">
-        <input
-          ref={inputRef}
-          className="rounded border border-gray-300 px-2 py-1"
-          placeholder="ここにフォーカスする"
-        />
-        <Button variant="secondary" onClick={() => inputRef.current?.focus()}>
-          入力欄にフォーカス
-        </Button>
-      </div>
+      <RefVsState />
     </TopicSection>
   );
 }

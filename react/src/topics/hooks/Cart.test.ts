@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { type CartItem, cartReducer } from "./cartReducer";
+import { type CartItem, cartReducer } from "./Cart";
 
 describe("cartReducer", () => {
   it("カートにない商品を追加すると、個数 1 で末尾に入る", () => {

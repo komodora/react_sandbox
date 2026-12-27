@@ -3,7 +3,7 @@ import sourceCode from "./TestingSection.tsx?raw";
 
 const testFiles = [
   {
-    path: "src/topics/hooks/cartReducer.test.ts",
+    path: "src/topics/hooks/Cart.test.ts",
     what: "reducer は純粋な関数なので、React を使わずに入力と出力だけを確かめる",
   },
   {

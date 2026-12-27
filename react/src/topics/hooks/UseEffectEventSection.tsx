@@ -1,38 +1,11 @@
-import { useCallback, useEffect, useEffectEvent, useState } from "react";
+import { useCallback, useState } from "react";
 
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
-import sourceCode from "./UseEffectEventSection.tsx?raw";
+import { ChatRoomWithEvent, ChatRoomWithoutEvent } from "./ChatRoom";
+import sourceCode from "./ChatRoom.tsx?raw";
 
 type Log = { id: number; message: string };
-
-type ChatRoomProps = {
-  roomId: string;
-  theme: string;
-  onLog: (message: string) => void;
-};
-
-function ChatRoomWithoutEvent({ roomId, theme, onLog }: ChatRoomProps) {
-  useEffect(() => {
-    onLog(`「${roomId}」に接続した（テーマ: ${theme}）`);
-    return () => onLog(`「${roomId}」から切断した`);
-  }, [roomId, theme, onLog]);
-
-  return null;
-}
-
-function ChatRoomWithEvent({ roomId, theme, onLog }: ChatRoomProps) {
-  const onConnected = useEffectEvent(() => {
-    onLog(`「${roomId}」に接続した（テーマ: ${theme}）`);
-  });
-
-  useEffect(() => {
-    onConnected();
-    return () => onLog(`「${roomId}」から切断した`);
-  }, [roomId, onLog]);
-
-  return null;
-}
 
 export function UseEffectEventSection() {
   const [roomId, setRoomId] = useState("general");
@@ -49,7 +22,7 @@ export function UseEffectEventSection() {
 
   return (
     <TopicSection
-      source={{ fileName: "UseEffectEventSection.tsx", code: sourceCode }}
+      source={{ fileName: "ChatRoom.tsx", code: sourceCode }}
       title="useEffectEvent：Effect の依存から外したい値を読む"
       description={
         <>
