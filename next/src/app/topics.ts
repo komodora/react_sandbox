@@ -26,6 +26,12 @@ export const topics = {
     summary:
       "コンポーネントがサーバーで動くかブラウザでも動くかの境界と、その境界をまたいで値や部品を渡す方法を確かめる。",
   },
+  dataFetching: {
+    href: "/topics/data-fetching",
+    title: "データ取得",
+    summary:
+      "Server Component で直接 await し、Suspense ごとに流す。params の扱い、Promise の受け渡し、取得の並べ方とまとめ方を確かめる。",
+  },
 } satisfies Record<string, Topic>;
 
 export const topicList: Topic[] = Object.values(topics);
