@@ -20,6 +20,12 @@ export const topics = {
     summary:
       "loading・error・not-found・forbidden など、決まった名前のファイルを置くだけで、読み込み中やエラーのときの画面を差し替えられる。",
   },
+  serverClient: {
+    href: "/topics/server-client",
+    title: "Server と Client",
+    summary:
+      "コンポーネントがサーバーで動くかブラウザでも動くかの境界と、その境界をまたいで値や部品を渡す方法を確かめる。",
+  },
 } satisfies Record<string, Topic>;
 
 export const topicList: Topic[] = Object.values(topics);
