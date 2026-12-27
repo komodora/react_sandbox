@@ -1,0 +1,49 @@
+version: "3"
+
+tasks:
+  install:
+    desc: 両方のアプリの依存をインストールする
+    cmds:
+      - bun install --cwd react
+      - bun install --cwd next
+
+  dev:react:
+    desc: React アプリ（Vite）の開発サーバーを起動する
+    dir: react
+    cmd: bun run dev
+
+  dev:next:
+    desc: Next.js アプリの開発サーバーを起動する
+    dir: next
+    cmd: bun run dev
+
+  storybook:
+    desc: React アプリの部品を Storybook で表示する
+    dir: react
+    cmd: bun run storybook
+
+  build:react:
+    dir: react
+    cmd: bun run build
+
+  build:next:
+    dir: next
+    cmd: bun run build
+
+  build:
+    desc: 両方のアプリをビルドする
+    cmds:
+      - task: build:react
+      - task: build:next
+
+  lint:
+    desc: 両方のアプリを Biome でチェックする
+    cmds:
+      - bun --cwd react run lint
+      - bun --cwd next run lint
+
+  format:
+    desc: 両方のアプリを Biome で修正する
+    cmds:
+      - bun --cwd react run format
+      - bun --cwd next run format
