@@ -8,7 +8,8 @@ import { Sidebar } from "@/components/Sidebar";
 import { topicList } from "./topics";
 
 export const metadata: Metadata = {
-  title: "Next Sandbox",
+  // 子のページが title を決めると、"%s" に当てはめて "記事 | Next Sandbox" のようにする
+  title: { default: "Next Sandbox", template: "%s | Next Sandbox" },
   description: "Next.js の機能を試す学習用アプリ",
 };
 

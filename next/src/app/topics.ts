@@ -56,6 +56,12 @@ export const topics = {
     summary:
       "ページをビルド時に作るか、リクエストのたびに作るか。ビルド出力の ○ / ◐ / ƒ、generateStaticParams と ISR、ブラウザだけで描画する部品を確かめる。",
   },
+  seo: {
+    href: "/topics/seo",
+    title: "組み込みの部品と SEO",
+    summary:
+      "Next.js が用意している画像・フォント・スクリプトの部品と、検索エンジンや SNS 向けのメタデータを試す。",
+  },
 } satisfies Record<string, Topic>;
 
 export const topicList: Topic[] = Object.values(topics);
