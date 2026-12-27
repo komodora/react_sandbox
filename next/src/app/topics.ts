@@ -14,6 +14,12 @@ export const topics = {
     summary:
       "フォルダの置き方で URL と画面の組み立てが決まる。layout と template、動的ルート、Route Groups、モーダルの作り方を確かめる。",
   },
+  specialFiles: {
+    href: "/topics/special-files",
+    title: "特別なファイル",
+    summary:
+      "loading・error・not-found・forbidden など、決まった名前のファイルを置くだけで、読み込み中やエラーのときの画面を差し替えられる。",
+  },
 } satisfies Record<string, Topic>;
 
 export const topicList: Topic[] = Object.values(topics);
