@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+@theme {
+  /* 本文（main）の幅がこれ以上なら、コードをデモの右に並べる。左右がそれぞれ 556px ほどになる */
+  --container-side: 71rem;
+}

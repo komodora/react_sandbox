@@ -1,7 +1,12 @@
-type Topic = {
-  href: `/topics/${string}`;
+import type { Route } from "next";
+
+export type Topic = {
+  href: Route;
   title: string;
+  summary: string;
 };
 
-/** トップページに並べるネタ。src/app/topics/<ネタ名>/page.tsx を追加したらここにも足す */
-export const topics: Topic[] = [];
+/** サイドバーとトップページに並べるネタ。src/app/topics/<ネタ名>/page.tsx を追加したらここにも足す */
+export const topics = {} satisfies Record<string, Topic>;
+
+export const topicList: Topic[] = Object.values(topics);
