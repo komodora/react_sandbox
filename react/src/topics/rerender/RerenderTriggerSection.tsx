@@ -1,48 +1,11 @@
-import { type ReactNode, useState } from "react";
-
-import { Button } from "../../components/Button";
-import { RenderCount } from "../../components/RenderCount";
 import { TopicSection } from "../../components/TopicSection";
-import sourceCode from "./RerenderTriggerSection.tsx?raw";
-
-function StaticChild() {
-  return (
-    <div className="flex items-center gap-2">
-      props を受け取らない子 <RenderCount />
-    </div>
-  );
-}
-
-function ParentRenderingChild() {
-  const [count, setCount] = useState(0);
-  return (
-    <div className="space-y-2 rounded border border-gray-200 bg-white p-3">
-      <div className="flex items-center gap-2">
-        <Button onClick={() => setCount(count + 1)}>親の count: {count}</Button>
-        <RenderCount label="親" />
-      </div>
-      <StaticChild />
-    </div>
-  );
-}
-
-function ParentWithChildren({ children }: { children: ReactNode }) {
-  const [count, setCount] = useState(0);
-  return (
-    <div className="space-y-2 rounded border border-gray-200 bg-white p-3">
-      <div className="flex items-center gap-2">
-        <Button onClick={() => setCount(count + 1)}>親の count: {count}</Button>
-        <RenderCount label="親" />
-      </div>
-      {children}
-    </div>
-  );
-}
+import { ParentReceivingChild, ParentRenderingChild } from "./ParentAndChild";
+import sourceCode from "./ParentAndChild.tsx?raw";
 
 export function RerenderTriggerSection() {
   return (
     <TopicSection
-      source={{ fileName: "RerenderTriggerSection.tsx", code: sourceCode }}
+      source={{ fileName: "ParentAndChild.tsx", code: sourceCode }}
       title="再描画が起きる条件"
       description={
         <>
@@ -62,9 +25,7 @@ export function RerenderTriggerSection() {
     >
       <div className="grid gap-3 md:grid-cols-2">
         <ParentRenderingChild />
-        <ParentWithChildren>
-          <StaticChild />
-        </ParentWithChildren>
+        <ParentReceivingChild />
       </div>
     </TopicSection>
   );
