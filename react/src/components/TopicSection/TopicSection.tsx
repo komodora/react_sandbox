@@ -1,11 +1,14 @@
 import { Code } from "lucide-react";
-import { type ReactNode, Suspense, useState } from "react";
+import { type ReactNode, Suspense, useRef, useState } from "react";
 
 import { CodeBlock } from "../CodeBlock";
-import { useMediaQuery } from "./useMediaQuery";
+import { useElementWidth } from "./useElementWidth";
 
-/** index.css の --breakpoint-wide と揃える */
-const WIDE_QUERY = "(min-width: 90rem)";
+/**
+ * 節の幅がこれ以上なら、コードをデモの右に並べる。左右がそれぞれ 556px ほどになり、デモの中の 2 列も収まる。
+ * 画面の幅ではなく節の幅で決めるのは、サイドバーの開閉で本文の幅が変わるため
+ */
+const SIDE_BY_SIDE_MIN_WIDTH = 1136;
 
 type Source = { fileName: string; code: string };
 
@@ -60,17 +63,23 @@ function SideSource({ source }: { source: Source }) {
 
 /** 勉強ネタの 1 節。説明文の下に、動かして確かめるデモを枠で囲んで置く */
 export function TopicSection({ title, description, source, children }: Props) {
-  const isWide = useMediaQuery(WIDE_QUERY);
+  const sectionRef = useRef<HTMLElement>(null);
+  const isWide = useElementWidth(sectionRef) >= SIDE_BY_SIDE_MIN_WIDTH;
+  const showsSideSource = source !== undefined && isWide;
 
   return (
-    <section className={source ? "wide:grid wide:grid-cols-2 wide:items-start wide:gap-6" : ""}>
-      <div className="min-w-0">
+    <section
+      ref={sectionRef}
+      className={showsSideSource ? "grid grid-cols-2 items-start gap-6" : undefined}
+    >
+      {/* コードを下に出すときは、読みやすさのため本文の幅を抑える */}
+      <div className={showsSideSource ? "min-w-0" : "max-w-3xl"}>
         <h2 className="border-b border-gray-200 pb-1 text-xl font-bold">{title}</h2>
         <div className="mt-3 space-y-2 text-sm leading-relaxed text-gray-700">{description}</div>
         <div className="mt-4 rounded-lg border border-gray-300 bg-gray-50 p-4">{children}</div>
         {source && !isWide && <CollapsibleSource source={source} />}
       </div>
-      {source && isWide && <SideSource source={source} />}
+      {showsSideSource && <SideSource source={source} />}
     </section>
   );
 }

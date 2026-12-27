@@ -1,6 +1,1 @@
 @import "tailwindcss";
-
-@theme {
-  /* コードをデモの右に並べる幅。TopicSection の WIDE_QUERY と揃える */
-  --breakpoint-wide: 90rem;
-}
