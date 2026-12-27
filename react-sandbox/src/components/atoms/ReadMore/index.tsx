@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useLayoutEffect } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 /**
  * ReadMore コンポーネント
@@ -13,14 +13,12 @@ export default function ReadMore({ children }: { children: React.ReactNode }) {
   const toggleShowFull = () => {
     setShowFull(!showFull);
   };
-  const isTextOverflow = (el: HTMLDivElement) => {
-    if (el.scrollHeight > el.clientHeight) {
-      setIsOverflow(true);
-    }
-  };
 
   useLayoutEffect(() => {
-    isTextOverflow(textDivRef.current!);
+    const el = textDivRef.current;
+    if (el && el.scrollHeight > el.clientHeight) {
+      setIsOverflow(true);
+    }
   }, []);
 
   return (
@@ -30,12 +28,9 @@ export default function ReadMore({ children }: { children: React.ReactNode }) {
       </div>
       {isOverflow && (
         <div className="text-right">
-          <span
-            className="text-blue-700 cursor-pointer"
-            onClick={toggleShowFull}
-          >
+          <button type="button" className="text-blue-700 cursor-pointer" onClick={toggleShowFull}>
             {showFull ? "閉じる" : "続きを読む"}
-          </span>
+          </button>
         </div>
       )}
     </>
