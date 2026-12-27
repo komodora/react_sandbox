@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./EffectTimingSection.tsx?raw";
 
 /** 重い計測処理の代わりに、指定した時間だけメインスレッドを止める */
 function blockFor(ms: number) {
@@ -51,6 +52,7 @@ export function EffectTimingSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "EffectTimingSection.tsx", code: sourceCode }}
       title="useEffect と useLayoutEffect：実行されるタイミング"
       description={
         <>

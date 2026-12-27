@@ -3,6 +3,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
 import { fetchPage } from "./fakeServer";
+import sourceCode from "./InfiniteQuerySection.tsx?raw";
 import { RequestLog } from "./RequestLog";
 
 export function InfiniteQuerySection() {
@@ -16,6 +17,7 @@ export function InfiniteQuerySection() {
 
   return (
     <TopicSection
+      source={{ fileName: "InfiniteQuerySection.tsx", code: sourceCode }}
       title="useInfiniteQuery：ページを継ぎ足して読む"
       description={
         <>

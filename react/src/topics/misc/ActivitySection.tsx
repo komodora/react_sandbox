@@ -1,6 +1,7 @@
 import { Activity, useCallback, useEffect, useState } from "react";
 
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./ActivitySection.tsx?raw";
 
 type Tab = "edit" | "preview";
 
@@ -75,6 +76,7 @@ function TabbedEditor({ usesActivity }: { usesActivity: boolean }) {
 export function ActivitySection() {
   return (
     <TopicSection
+      source={{ fileName: "ActivitySection.tsx", code: sourceCode }}
       title="Activity：隠しても state を残す"
       description={
         <>

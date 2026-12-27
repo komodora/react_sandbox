@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./UseMemoSection.tsx?raw";
 
 const words = Array.from({ length: 2000 }, (_, i) => `item-${i.toString().padStart(4, "0")}`);
 
@@ -43,6 +44,7 @@ export function UseMemoSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "UseMemoSection.tsx", code: sourceCode }}
       title="useMemo：重い計算の結果を使い回す"
       description={
         <>

@@ -3,6 +3,7 @@ import { memo, useCallback, useState } from "react";
 import { Button } from "../../components/Button";
 import { RenderCount } from "../../components/RenderCount";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./MemoSection.tsx?raw";
 
 type ChildProps = { label: string; onSelect: () => void };
 
@@ -30,6 +31,7 @@ export function MemoSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "MemoSection.tsx", code: sourceCode }}
       title="memo と useCallback：props が同じなら再描画を飛ばす"
       description={
         <>

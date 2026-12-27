@@ -2,6 +2,7 @@ import { useFormStatus } from "react-dom";
 
 import { TopicSection } from "../../components/TopicSection";
 import { wait } from "./fakeApi";
+import sourceCode from "./UseFormStatusSection.tsx?raw";
 
 function SubmitButton({ children }: { children: string }) {
   const { pending, data } = useFormStatus();
@@ -24,6 +25,7 @@ async function sendMessage(_formData: FormData) {
 export function UseFormStatusSection() {
   return (
     <TopicSection
+      source={{ fileName: "UseFormStatusSection.tsx", code: sourceCode }}
       title="useFormStatus：親のフォームが送信中かを子から読む"
       description={
         <>

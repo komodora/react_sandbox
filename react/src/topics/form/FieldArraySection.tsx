@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./FieldArraySection.tsx?raw";
 import { FieldError } from "./FieldError";
 
 const orderSchema = z.object({
@@ -44,6 +45,7 @@ export function FieldArraySection() {
 
   return (
     <TopicSection
+      source={{ fileName: "FieldArraySection.tsx", code: sourceCode }}
       title="useFieldArray と useWatch：行を増減できるフォーム"
       description={
         <>

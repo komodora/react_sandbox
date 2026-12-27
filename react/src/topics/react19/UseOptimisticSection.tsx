@@ -2,6 +2,7 @@ import { startTransition, useOptimistic, useState } from "react";
 
 import { TopicSection } from "../../components/TopicSection";
 import { saveName } from "./fakeApi";
+import sourceCode from "./UseOptimisticSection.tsx?raw";
 
 type Todo = { id: number; title: string; sending: boolean };
 
@@ -32,6 +33,7 @@ export function UseOptimisticSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "UseOptimisticSection.tsx", code: sourceCode }}
       title="useOptimistic：結果を待たずに画面へ反映する"
       description={
         <>

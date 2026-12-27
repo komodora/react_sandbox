@@ -2,6 +2,7 @@ import { type Ref, useRef, useState } from "react";
 
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./RefAsPropSection.tsx?raw";
 
 /** React 19 からは forwardRef で包まずに、ref を普通の props として受け取れる */
 function TextInput({ ref, placeholder }: { ref?: Ref<HTMLInputElement>; placeholder: string }) {
@@ -38,6 +39,7 @@ export function RefAsPropSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "RefAsPropSection.tsx", code: sourceCode }}
       title="ref を props として渡す、ref のコールバックの後片付け"
       description={
         <>

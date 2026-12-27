@@ -3,6 +3,7 @@ import { useSyncExternalStore } from "react";
 import { Button } from "../../components/Button";
 import { RenderCount } from "../../components/RenderCount";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./UseSyncExternalStoreSection.tsx?raw";
 
 /** React の外にある、最小限のストア */
 function createStore<T>(initial: T) {
@@ -49,6 +50,7 @@ function WindowWidth() {
 export function UseSyncExternalStoreSection() {
   return (
     <TopicSection
+      source={{ fileName: "UseSyncExternalStoreSection.tsx", code: sourceCode }}
       title="useSyncExternalStore：React の外にある状態を読む"
       description={
         <>

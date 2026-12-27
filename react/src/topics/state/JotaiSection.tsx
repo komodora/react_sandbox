@@ -3,6 +3,7 @@ import { atom, useAtom, useAtomValue, useSetAtom } from "jotai";
 import { Button } from "../../components/Button";
 import { RenderCount } from "../../components/RenderCount";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./JotaiSection.tsx?raw";
 
 const priceAtom = atom(100);
 const quantityAtom = atom(1);
@@ -63,6 +64,7 @@ function ResetButton() {
 export function JotaiSection() {
   return (
     <TopicSection
+      source={{ fileName: "JotaiSection.tsx", code: sourceCode }}
       title="Jotai：小さな atom を組み合わせる"
       description={
         <>

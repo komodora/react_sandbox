@@ -2,6 +2,7 @@ import { useState, useTransition } from "react";
 
 import { TopicSection } from "../../components/TopicSection";
 import { SlowList } from "./SlowList";
+import sourceCode from "./UseTransitionSection.tsx?raw";
 
 type Tab = "about" | "posts" | "contact";
 
@@ -51,6 +52,7 @@ function Tabs({ usesTransition }: { usesTransition: boolean }) {
 export function UseTransitionSection() {
   return (
     <TopicSection
+      source={{ fileName: "UseTransitionSection.tsx", code: sourceCode }}
       title="useTransition：急がない更新を後回しにする"
       description={
         <>

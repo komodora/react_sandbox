@@ -1,5 +1,6 @@
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./CustomHookSection.tsx?raw";
 import { useStopwatch } from "./useStopwatch";
 
 function Stopwatch({ label }: { label: string }) {
@@ -20,6 +21,7 @@ function Stopwatch({ label }: { label: string }) {
 export function CustomHookSection() {
   return (
     <TopicSection
+      source={{ fileName: "CustomHookSection.tsx", code: sourceCode }}
       title="カスタムフック：state と Effect の組み合わせを再利用する"
       description={
         <>

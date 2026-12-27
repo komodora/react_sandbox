@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Button } from "../../components/Button";
 import { RenderCount } from "../../components/RenderCount";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./ReactCompilerSection.tsx?raw";
 
 function Child({ onSelect }: { onSelect: () => void }) {
   return (
@@ -45,6 +46,7 @@ function ParentWithCompiler() {
 export function ReactCompilerSection() {
   return (
     <TopicSection
+      source={{ fileName: "ReactCompilerSection.tsx", code: sourceCode }}
       title="React Compiler：memo を書かずに自動で最適化する"
       description={
         <>

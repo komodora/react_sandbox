@@ -5,6 +5,7 @@ import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
 import { fetchTodo } from "./fakeServer";
 import { RequestLog } from "./RequestLog";
+import sourceCode from "./UseQuerySection.tsx?raw";
 
 export function UseQuerySection() {
   const [id, setId] = useState(1);
@@ -15,6 +16,7 @@ export function UseQuerySection() {
 
   return (
     <TopicSection
+      source={{ fileName: "UseQuerySection.tsx", code: sourceCode }}
       title="useQuery：取得した結果をキャッシュする"
       description={
         <>

@@ -3,6 +3,7 @@ import { create } from "zustand";
 import { Button } from "../../components/Button";
 import { RenderCount } from "../../components/RenderCount";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./ZustandSection.tsx?raw";
 
 type BearState = {
   bears: number;
@@ -61,6 +62,7 @@ function Controls() {
 export function ZustandSection() {
   return (
     <TopicSection
+      source={{ fileName: "ZustandSection.tsx", code: sourceCode }}
       title="Zustand：セレクタで必要な値だけを購読する"
       description={
         <>

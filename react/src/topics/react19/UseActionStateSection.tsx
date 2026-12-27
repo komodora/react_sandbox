@@ -2,6 +2,7 @@ import { useActionState } from "react";
 
 import { TopicSection } from "../../components/TopicSection";
 import { saveName } from "./fakeApi";
+import sourceCode from "./UseActionStateSection.tsx?raw";
 
 type State = { savedName: string | null; error: string | null };
 
@@ -23,6 +24,7 @@ export function UseActionStateSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "UseActionStateSection.tsx", code: sourceCode }}
       title="Actions と useActionState：送信中と結果の state をまとめて扱う"
       description={
         <>

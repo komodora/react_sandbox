@@ -1,4 +1,5 @@
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./HeadlessSection.tsx?raw";
 import { useTabs } from "./useTabs";
 
 const tabs = ["概要", "仕様", "レビュー"] as const;
@@ -59,6 +60,7 @@ function PillTabs() {
 export function HeadlessSection() {
   return (
     <TopicSection
+      source={{ fileName: "HeadlessSection.tsx", code: sourceCode }}
       title="headless UI：振る舞いだけを部品にして、見た目は使う側が決める"
       description={
         <>

@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./PortalSection.tsx?raw";
 
 function Modal({ onClose, children }: { onClose: () => void; children: ReactNode }) {
   return (
@@ -46,6 +47,7 @@ export function PortalSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "PortalSection.tsx", code: sourceCode }}
       title="Portal：DOM 上の別の場所に描画する"
       description={
         <>

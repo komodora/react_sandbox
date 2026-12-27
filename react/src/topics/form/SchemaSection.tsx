@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { TopicSection } from "../../components/TopicSection";
 import { FieldError } from "./FieldError";
+import sourceCode from "./SchemaSection.tsx?raw";
 
 const signupSchema = z
   .object({
@@ -44,6 +45,7 @@ export function SchemaSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "SchemaSection.tsx", code: sourceCode }}
       title="React Hook Form と Zod：スキーマで検証する"
       description={
         <>

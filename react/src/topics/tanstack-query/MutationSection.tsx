@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { TopicSection } from "../../components/TopicSection";
 import { createTodo, fetchTodos } from "./fakeServer";
+import sourceCode from "./MutationSection.tsx?raw";
 import { RequestLog } from "./RequestLog";
 
 export function MutationSection() {
@@ -15,6 +16,7 @@ export function MutationSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "MutationSection.tsx", code: sourceCode }}
       title="useMutation と invalidateQueries：更新したら取得し直す"
       description={
         <>

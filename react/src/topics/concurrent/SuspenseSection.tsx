@@ -2,6 +2,7 @@ import { Suspense, use, useState, useTransition } from "react";
 
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./SuspenseSection.tsx?raw";
 
 function wait(ms: number) {
   return new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -88,6 +89,7 @@ export function SuspenseSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "SuspenseSection.tsx", code: sourceCode }}
       title="Suspense：読み込み中の表示を境界ごとに出し分ける"
       description={
         <>

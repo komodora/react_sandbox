@@ -2,6 +2,7 @@ import { ChevronDown, RotateCcw } from "lucide-react";
 import { createContext, type ReactNode, use, useId, useState } from "react";
 
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./CompoundSection.tsx?raw";
 
 // --- props で中身を渡す版 ---
 
@@ -98,6 +99,7 @@ const Accordion = Object.assign(AccordionRoot, {
 export function CompoundSection() {
   return (
     <TopicSection
+      source={{ fileName: "CompoundSection.tsx", code: sourceCode }}
       title="Compound Components：部品を組み合わせて使わせる"
       description={
         <>

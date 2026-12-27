@@ -2,6 +2,7 @@ import { useDeferredValue, useState } from "react";
 
 import { TopicSection } from "../../components/TopicSection";
 import { SlowList } from "./SlowList";
+import sourceCode from "./UseDeferredValueSection.tsx?raw";
 
 function SearchBox({ defers }: { defers: boolean }) {
   const [query, setQuery] = useState("");
@@ -28,6 +29,7 @@ function SearchBox({ defers }: { defers: boolean }) {
 export function UseDeferredValueSection() {
   return (
     <TopicSection
+      source={{ fileName: "UseDeferredValueSection.tsx", code: sourceCode }}
       title="useDeferredValue：値の反映を一部だけ遅らせる"
       description={
         <>

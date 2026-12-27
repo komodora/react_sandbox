@@ -3,6 +3,7 @@ import { useReducer } from "react";
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
 import { cartReducer } from "./cartReducer";
+import sourceCode from "./UseReducerSection.tsx?raw";
 
 const products = ["りんご", "みかん", "ぶどう"];
 
@@ -11,6 +12,7 @@ export function UseReducerSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "UseReducerSection.tsx", code: sourceCode }}
       title="useReducer：更新の手順を 1 か所にまとめる"
       description={
         <>

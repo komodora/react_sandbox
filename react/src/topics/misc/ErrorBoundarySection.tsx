@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
 import { ErrorBoundary } from "./ErrorBoundary";
+import sourceCode from "./ErrorBoundarySection.tsx?raw";
 
 function BuggyCounter() {
   const [count, setCount] = useState(0);
@@ -37,6 +38,7 @@ function EventHandlerError() {
 export function ErrorBoundarySection() {
   return (
     <TopicSection
+      source={{ fileName: "ErrorBoundarySection.tsx", code: sourceCode }}
       title="Error Boundary：描画中のエラーで画面全体が消えないようにする"
       description={
         <>

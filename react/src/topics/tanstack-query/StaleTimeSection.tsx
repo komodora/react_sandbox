@@ -5,6 +5,7 @@ import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
 import { fetchTodos } from "./fakeServer";
 import { RequestLog } from "./RequestLog";
+import sourceCode from "./StaleTimeSection.tsx?raw";
 
 function TodoCount({ label, staleTime }: { label: string; staleTime: number }) {
   const { data, isFetching } = useQuery({
@@ -27,6 +28,7 @@ export function StaleTimeSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "StaleTimeSection.tsx", code: sourceCode }}
       title="重複の排除と staleTime"
       description={
         <>

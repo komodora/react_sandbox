@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 
 import { RenderCount } from "../../components/RenderCount";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./RenderComparisonSection.tsx?raw";
 
 const inputClassName = "w-full rounded border border-gray-300 px-2 py-1";
 
@@ -46,6 +47,7 @@ function HookForm() {
 export function RenderComparisonSection() {
   return (
     <TopicSection
+      source={{ fileName: "RenderComparisonSection.tsx", code: sourceCode }}
       title="入力のたびに再描画されるか"
       description={
         <>

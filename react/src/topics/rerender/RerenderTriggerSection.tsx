@@ -3,6 +3,7 @@ import { type ReactNode, useState } from "react";
 import { Button } from "../../components/Button";
 import { RenderCount } from "../../components/RenderCount";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./RerenderTriggerSection.tsx?raw";
 
 function StaticChild() {
   return (
@@ -41,6 +42,7 @@ function ParentWithChildren({ children }: { children: ReactNode }) {
 export function RerenderTriggerSection() {
   return (
     <TopicSection
+      source={{ fileName: "RerenderTriggerSection.tsx", code: sourceCode }}
       title="再描画が起きる条件"
       description={
         <>

@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./UseStateSection.tsx?raw";
 
 export function UseStateSection() {
   const [count, setCount] = useState(0);
@@ -21,6 +22,7 @@ export function UseStateSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "UseStateSection.tsx", code: sourceCode }}
       title="useState：値を渡すか、更新関数を渡すか"
       description={
         <>

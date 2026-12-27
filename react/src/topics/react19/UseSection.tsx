@@ -3,6 +3,7 @@ import { Suspense, use, useState } from "react";
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
 import { fetchUser, type User } from "./fakeApi";
+import sourceCode from "./UseSection.tsx?raw";
 
 function UserName({ userPromise }: { userPromise: Promise<User> }) {
   const user = use(userPromise);
@@ -14,6 +15,7 @@ export function UseSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "UseSection.tsx", code: sourceCode }}
       title="use：Promise の結果を描画の中で読む"
       description={
         <>

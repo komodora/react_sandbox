@@ -2,6 +2,7 @@ import { useCallback, useEffect, useEffectEvent, useState } from "react";
 
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./UseEffectEventSection.tsx?raw";
 
 type Log = { id: number; message: string };
 
@@ -48,6 +49,7 @@ export function UseEffectEventSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "UseEffectEventSection.tsx", code: sourceCode }}
       title="useEffectEvent：Effect の依存から外したい値を読む"
       description={
         <>

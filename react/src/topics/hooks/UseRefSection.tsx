@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { Button } from "../../components/Button";
 import { RenderCount } from "../../components/RenderCount";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./UseRefSection.tsx?raw";
 
 export function UseRefSection() {
   const [stateCount, setStateCount] = useState(0);
@@ -11,6 +12,7 @@ export function UseRefSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "UseRefSection.tsx", code: sourceCode }}
       title="useRef：描画に使わない値と、DOM への参照"
       description={
         <>

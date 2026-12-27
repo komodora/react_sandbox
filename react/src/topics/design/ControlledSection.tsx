@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./ControlledSection.tsx?raw";
 import { Rating } from "./Rating";
 
 function UpperCaseInput() {
@@ -43,6 +44,7 @@ export function ControlledSection() {
 
   return (
     <TopicSection
+      source={{ fileName: "ControlledSection.tsx", code: sourceCode }}
       title="制御と非制御：値を親が持つか、部品自身が持つか"
       description={
         <>

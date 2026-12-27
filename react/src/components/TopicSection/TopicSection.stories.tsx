@@ -16,3 +16,16 @@ export const Default = meta.story({
     ),
   },
 });
+
+export const WithSource = meta.story({
+  args: {
+    ...Default.input.args,
+    source: {
+      fileName: "Counter.tsx",
+      code: `export function Counter() {
+  return <button type="button">+1</button>;
+}
+`,
+    },
+  },
+});

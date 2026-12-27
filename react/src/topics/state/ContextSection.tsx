@@ -3,6 +3,7 @@ import { createContext, type ReactNode, use, useState } from "react";
 import { Button } from "../../components/Button";
 import { RenderCount } from "../../components/RenderCount";
 import { TopicSection } from "../../components/TopicSection";
+import sourceCode from "./ContextSection.tsx?raw";
 
 type Settings = {
   userName: string;
@@ -90,6 +91,7 @@ function SplitTheme() {
 export function ContextSection() {
   return (
     <TopicSection
+      source={{ fileName: "ContextSection.tsx", code: sourceCode }}
       title="Context：値が変わると、使っているコンポーネントがすべて再描画される"
       description={
         <>
