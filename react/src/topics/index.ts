@@ -7,6 +7,7 @@ import { react19Topic } from "./react19";
 import { rerenderTopic } from "./rerender";
 import { stateTopic } from "./state";
 import type { Topic } from "./Topic";
+import { tanstackQueryTopic } from "./tanstack-query";
 
 /** サイドバーと一覧に並べる順番 */
 export const topics: Topic[] = [
@@ -18,4 +19,5 @@ export const topics: Topic[] = [
   designTopic,
   formTopic,
   miscTopic,
+  tanstackQueryTopic,
 ];
