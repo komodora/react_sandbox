@@ -2,33 +2,7 @@ import { useReducer } from "react";
 
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
-
-type CartItem = { name: string; quantity: number };
-
-type Action =
-  { type: "added"; name: string } | { type: "removed"; name: string } | { type: "cleared" };
-
-function cartReducer(items: CartItem[], action: Action): CartItem[] {
-  switch (action.type) {
-    case "added": {
-      const exists = items.some((item) => item.name === action.name);
-      if (!exists) {
-        return [...items, { name: action.name, quantity: 1 }];
-      }
-      return items.map((item) =>
-        item.name === action.name ? { ...item, quantity: item.quantity + 1 } : item,
-      );
-    }
-    case "removed":
-      return items
-        .map((item) =>
-          item.name === action.name ? { ...item, quantity: item.quantity - 1 } : item,
-        )
-        .filter((item) => item.quantity > 0);
-    case "cleared":
-      return [];
-  }
-}
+import { cartReducer } from "./cartReducer";
 
 const products = ["りんご", "みかん", "ぶどう"];
 

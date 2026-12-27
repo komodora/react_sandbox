@@ -36,6 +36,11 @@ tasks:
       - task: build:react
       - task: build:next
 
+  test:
+    desc: React アプリのテストを Vitest で実行する
+    dir: react
+    cmd: bun run test
+
   lint:
     desc: 両方のアプリを Biome でチェックする
     cmds:

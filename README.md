@@ -22,6 +22,7 @@ task install
 task dev:react   # React アプリ（http://localhost:5173）
 task dev:next    # Next.js アプリ（http://localhost:3000）
 task storybook   # 部品の確認（http://localhost:6006）
+task test        # React アプリのテスト（Vitest）
 task lint        # Biome でチェック
 task format      # Biome で修正
 task build       # 両方のアプリをビルド

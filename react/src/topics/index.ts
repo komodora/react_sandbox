@@ -2,6 +2,7 @@ import { concurrentTopic } from "./concurrent";
 import { designTopic } from "./design";
 import { formTopic } from "./form";
 import { hooksTopic } from "./hooks";
+import { miscTopic } from "./misc";
 import { react19Topic } from "./react19";
 import { rerenderTopic } from "./rerender";
 import { stateTopic } from "./state";
@@ -16,4 +17,5 @@ export const topics: Topic[] = [
   stateTopic,
   designTopic,
   formTopic,
+  miscTopic,
 ];
