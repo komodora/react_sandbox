@@ -1,12 +1,10 @@
-"use client";
-
-import { useLayoutEffect, useRef, useState } from "react";
+import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 
 /**
  * ReadMore コンポーネント
  * @param children 表示テキスト
  */
-export default function ReadMore({ children }: { children: React.ReactNode }) {
+export function ReadMore({ children }: { children: ReactNode }) {
   const textDivRef = useRef<HTMLDivElement>(null);
   const [showFull, setShowFull] = useState(false);
   const [isOverflow, setIsOverflow] = useState(false);
