@@ -1,31 +1,11 @@
-import { useFormStatus } from "react-dom";
-
 import { TopicSection } from "../../components/TopicSection";
-import { wait } from "./fakeApi";
-import sourceCode from "./UseFormStatusSection.tsx?raw";
-
-function SubmitButton({ children }: { children: string }) {
-  const { pending, data } = useFormStatus();
-  const sending = data?.get("message");
-  return (
-    <button
-      type="submit"
-      disabled={pending}
-      className="rounded bg-blue-600 px-3 py-1 text-sm text-white disabled:opacity-50"
-    >
-      {pending ? `「${String(sending)}」を送信中…` : children}
-    </button>
-  );
-}
-
-async function sendMessage(_formData: FormData) {
-  await wait(1500);
-}
+import { MessageForm } from "./MessageForm";
+import sourceCode from "./MessageForm.tsx?raw";
 
 export function UseFormStatusSection() {
   return (
     <TopicSection
-      source={{ fileName: "UseFormStatusSection.tsx", code: sourceCode }}
+      source={{ fileName: "MessageForm.tsx", code: sourceCode }}
       title="useFormStatus：親のフォームが送信中かを子から読む"
       description={
         <>
@@ -42,15 +22,7 @@ export function UseFormStatusSection() {
         </>
       }
     >
-      <form action={sendMessage} className="flex items-center gap-2">
-        <input
-          name="message"
-          className="rounded border border-gray-300 px-2 py-1"
-          placeholder="メッセージ"
-          required
-        />
-        <SubmitButton>送信</SubmitButton>
-      </form>
+      <MessageForm />
     </TopicSection>
   );
 }

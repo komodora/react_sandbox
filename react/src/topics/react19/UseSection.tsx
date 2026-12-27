@@ -1,21 +1,11 @@
-import { Suspense, use, useState } from "react";
-
-import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
-import { fetchUser, type User } from "./fakeApi";
-import sourceCode from "./UseSection.tsx?raw";
-
-function UserName({ userPromise }: { userPromise: Promise<User> }) {
-  const user = use(userPromise);
-  return <p>名前: {user.name}</p>;
-}
+import { UserLoader } from "./UserLoader";
+import sourceCode from "./UserLoader.tsx?raw";
 
 export function UseSection() {
-  const [userPromise, setUserPromise] = useState<Promise<User> | null>(null);
-
   return (
     <TopicSection
-      source={{ fileName: "UseSection.tsx", code: sourceCode }}
+      source={{ fileName: "UserLoader.tsx", code: sourceCode }}
       title="use：Promise の結果を描画の中で読む"
       description={
         <>
@@ -31,22 +21,7 @@ export function UseSection() {
         </>
       }
     >
-      <div className="flex gap-2">
-        {[1, 2, 3].map((id) => (
-          <Button key={id} onClick={() => setUserPromise(fetchUser(id))}>
-            id {id} を取得
-          </Button>
-        ))}
-      </div>
-      <div className="mt-3">
-        {userPromise ? (
-          <Suspense fallback={<p className="text-gray-500">読み込み中…</p>}>
-            <UserName userPromise={userPromise} />
-          </Suspense>
-        ) : (
-          <p className="text-gray-500">まだ取得していない</p>
-        )}
-      </div>
+      <UserLoader />
     </TopicSection>
   );
 }
