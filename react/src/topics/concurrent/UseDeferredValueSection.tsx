@@ -1,35 +1,11 @@
-import { useDeferredValue, useState } from "react";
-
 import { TopicSection } from "../../components/TopicSection";
-import { SlowList } from "./SlowList";
-import sourceCode from "./UseDeferredValueSection.tsx?raw";
-
-function SearchBox({ defers }: { defers: boolean }) {
-  const [query, setQuery] = useState("");
-  const deferredQuery = useDeferredValue(query);
-  const listQuery = defers ? deferredQuery : query;
-  const isStale = listQuery !== query;
-
-  return (
-    <div className="space-y-2 rounded border border-gray-200 bg-white p-3">
-      <p className="font-bold">{defers ? "useDeferredValue あり" : "useDeferredValue なし"}</p>
-      <input
-        className="w-full rounded border border-gray-300 px-2 py-1"
-        placeholder="速く打ってみる"
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-      />
-      <div className={isStale ? "opacity-50" : ""}>
-        <SlowList label={listQuery || "(空)"} />
-      </div>
-    </div>
-  );
-}
+import { SearchBox } from "./SearchBox";
+import sourceCode from "./SearchBox.tsx?raw";
 
 export function UseDeferredValueSection() {
   return (
     <TopicSection
-      source={{ fileName: "UseDeferredValueSection.tsx", code: sourceCode }}
+      source={{ fileName: "SearchBox.tsx", code: sourceCode }}
       title="useDeferredValue：値の反映を一部だけ遅らせる"
       description={
         <>

@@ -1,95 +1,16 @@
-import { Suspense, use, useState, useTransition } from "react";
+import { useState } from "react";
 
 import { Button } from "../../components/Button";
 import { TopicSection } from "../../components/TopicSection";
-import sourceCode from "./SuspenseSection.tsx?raw";
-
-function wait(ms: number) {
-  return new Promise<void>((resolve) => setTimeout(resolve, ms));
-}
-
-// 同じ取得には同じ Promise を返す。描画のたびに Promise を作ると、use がいつまでも解決を待ってしまう
-const cache = new Map<string, Promise<string>>();
-function load(key: string, ms: number) {
-  let promise = cache.get(key);
-  if (!promise) {
-    promise = wait(ms).then(() => `${key}（${ms}ms）`);
-    cache.set(key, promise);
-  }
-  return promise;
-}
-
-function Loaded({ name, ms }: { name: string; ms: number }) {
-  const text = use(load(name, ms));
-  return <p className="rounded bg-white px-2 py-1">{text}</p>;
-}
-
-function Fallback({ children }: { children: string }) {
-  return <p className="rounded bg-gray-200 px-2 py-1 text-gray-500">{children}</p>;
-}
-
-function NestedBoundaries({ version }: { version: number }) {
-  return (
-    <Suspense fallback={<Fallback>ページ全体を読み込み中…</Fallback>}>
-      <div className="space-y-1">
-        <Loaded name={`見出し #${version}`} ms={500} />
-        <Suspense fallback={<Fallback>本文を読み込み中…</Fallback>}>
-          <Loaded name={`本文 #${version}`} ms={1500} />
-        </Suspense>
-        <Suspense fallback={<Fallback>コメントを読み込み中…</Fallback>}>
-          <Loaded name={`コメント #${version}`} ms={2500} />
-        </Suspense>
-      </div>
-    </Suspense>
-  );
-}
-
-function Profile({ userId }: { userId: number }) {
-  return <Loaded name={`ユーザー ${userId} のプロフィール`} ms={1000} />;
-}
-
-function ProfileSwitcher() {
-  const [userId, setUserId] = useState(1);
-  const [usesTransition, setUsesTransition] = useState(false);
-  const [isPending, startTransition] = useTransition();
-
-  const next = () => {
-    const nextId = userId + 1;
-    if (usesTransition) {
-      startTransition(() => setUserId(nextId));
-    } else {
-      setUserId(nextId);
-    }
-  };
-
-  return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-3">
-        <Button onClick={next}>次のユーザー</Button>
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={usesTransition}
-            onChange={(event) => setUsesTransition(event.target.checked)}
-          />
-          startTransition で切り替える
-        </label>
-      </div>
-      <div className={isPending ? "opacity-50" : ""}>
-        <Suspense fallback={<Fallback>プロフィールを読み込み中…</Fallback>}>
-          <Profile userId={userId} />
-        </Suspense>
-      </div>
-    </div>
-  );
-}
+import { NestedBoundaries, ProfileSwitcher } from "./SuspenseBoundaries";
+import sourceCode from "./SuspenseBoundaries.tsx?raw";
 
 export function SuspenseSection() {
   const [version, setVersion] = useState(1);
 
   return (
     <TopicSection
-      source={{ fileName: "SuspenseSection.tsx", code: sourceCode }}
+      source={{ fileName: "SuspenseBoundaries.tsx", code: sourceCode }}
       title="Suspense：読み込み中の表示を境界ごとに出し分ける"
       description={
         <>
