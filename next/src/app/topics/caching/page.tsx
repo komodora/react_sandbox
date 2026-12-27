@@ -92,14 +92,17 @@ export default function Page({ searchParams }: PageProps<"/topics/caching">) {
               <p>
                 <code>"seconds"</code>、<code>"minutes"</code>、<code>"hours"</code>{" "}
                 などの決まった設定もある。期間が短すぎるもの（<code>expire</code> が 5
-                分未満など）は事前描画されず、リクエストのたびに作る扱いになるので、Suspense
-                で囲む必要がある。
+                分未満など）は事前描画されず、リクエストのたびに作る扱いになる。また、
+                <code>stale</code> が 5 分未満のものは、移動のために先読みする外枠（App
+                Shell）から外れる。どちらも Suspense で囲む必要があり、このデモも囲んでいる。
               </p>
             </>
           }
           source={`${dir}/ShortLived.tsx`}
         >
-          <ShortLived />
+          <Suspense fallback={<Loading>読み込み中…</Loading>}>
+            <ShortLived />
+          </Suspense>
         </TopicSection>
 
         <TopicSection
