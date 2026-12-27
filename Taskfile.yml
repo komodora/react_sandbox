@@ -17,6 +17,13 @@ tasks:
     dir: next
     cmd: bun run dev
 
+  start:next:
+    desc: Next.js アプリをビルドして、本番のサーバーを起動する（開発サーバーと並べて動かせるよう 3001 番）
+    dir: next
+    cmds:
+      - bun run build
+      - bun run start -p 3001
+
   storybook:
     desc: React アプリの部品を Storybook で表示する
     dir: react

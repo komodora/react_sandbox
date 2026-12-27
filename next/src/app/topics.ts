@@ -50,6 +50,12 @@ export const topics = {
     summary:
       "画面以外でサーバーがリクエストを受け取る仕組み。Route Handlers、proxy、cookies と headers、応答後に動く after を試す。",
   },
+  rendering: {
+    href: "/topics/rendering",
+    title: "描画の方式",
+    summary:
+      "ページをビルド時に作るか、リクエストのたびに作るか。ビルド出力の ○ / ◐ / ƒ、generateStaticParams と ISR、ブラウザだけで描画する部品を確かめる。",
+  },
 } satisfies Record<string, Topic>;
 
 export const topicList: Topic[] = Object.values(topics);
