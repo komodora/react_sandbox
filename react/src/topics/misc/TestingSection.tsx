@@ -1,5 +1,5 @@
 import { TopicSection } from "../../components/TopicSection";
-import sourceCode from "./TestingSection.tsx?raw";
+import sourceCode from "../design/Rating.test.tsx?raw";
 
 const testFiles = [
   {
@@ -23,7 +23,7 @@ const testFiles = [
 export function TestingSection() {
   return (
     <TopicSection
-      source={{ fileName: "TestingSection.tsx", code: sourceCode }}
+      source={{ fileName: "Rating.test.tsx", code: sourceCode }}
       title="テスト：Vitest と Testing Library"
       description={
         <>
