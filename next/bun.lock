@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "react-sandbox",
+      "name": "next-sandbox",
       "dependencies": {
         "next": "^16.5.3",
         "react": "^19.3.1",
