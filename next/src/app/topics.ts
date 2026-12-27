@@ -32,6 +32,12 @@ export const topics = {
     summary:
       "Server Component で直接 await し、Suspense ごとに流す。params の扱い、Promise の受け渡し、取得の並べ方とまとめ方を確かめる。",
   },
+  caching: {
+    href: "/topics/caching",
+    title: "キャッシュ",
+    summary:
+      'Cache Components では、データの取得は既定で毎回行われる。"use cache" と cacheLife で何をどれだけ使い回すかを決め、静的シェルとの関係を確かめる。',
+  },
 } satisfies Record<string, Topic>;
 
 export const topicList: Topic[] = Object.values(topics);
