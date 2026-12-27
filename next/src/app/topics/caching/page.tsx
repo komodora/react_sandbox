@@ -1,13 +1,13 @@
 import { Suspense } from "react";
 
 import { topics } from "@/app/topics";
+import { RefreshButton } from "@/components/RefreshButton";
 import { TopicHeader } from "@/components/TopicHeader";
 import { TopicSection } from "@/components/TopicSection";
 
 import { CachedTime, UncachedTime } from "./CachedVsUncached";
 import { LangLinks, LocalizedGreeting } from "./CacheKey";
 import { PerRequestRandom, SharedRandom } from "./RandomValues";
-import { RefreshButton } from "./RefreshButton";
 import { CachedPart, DynamicPart, StaticPart } from "./ShellParts";
 import { ShortLived } from "./ShortLived";
 
